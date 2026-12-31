@@ -116,7 +116,7 @@ def daten(jetzt, aktiv=False, alles_fertig=False):
         a["eintraege"][0]["notiz"] = "Griff etwas enger"
         if not alles_fertig:
             a["pauseEnde"] = ms(jetzt + timedelta(seconds=300))
-            a["pauseLaenge"] = 120
+            a["pauseLaenge"] = 420
         d["aktiv"] = a
     return d
 
@@ -194,6 +194,20 @@ def tippen(text):
 def wischen():
     adb("shell", "input", "swipe", "540", "1800", "540", "700", "400")
     time.sleep(1.5)
+
+
+def plus15():
+    """„+15“ in der Pausenleiste. Mit festen Koordinaten (Pixel 6), denn solange der Timer
+    jede Sekunde läuft, findet uiautomator die Knöpfe nicht zuverlässig."""
+    adb("shell", "input", "tap", "736", "1971")
+    time.sleep(2)
+
+
+def app_symbol():
+    """App-Symbol und Name, wie Android sie zeigt (App-Info in den Einstellungen)."""
+    adb("shell", "am", "start", "-W", "-a", "android.settings.APPLICATION_DETAILS_SETTINGS", "-d", f"package:{PKG}")
+    time.sleep(4)
+    shot("18-app-symbol")
 
 
 def main():
@@ -280,13 +294,22 @@ def main():
         oeffnen(4)
         shot("09e-mehr-verbunden")
 
-    # Laufendes Training
+    # Laufendes Training (Uhrzeit neu holen, sonst ist die Pause im langsamen Emulator schon vorbei)
+    jetzt = now()
     daten_schreiben(daten(jetzt, aktiv=True))
     oeffnen(0)
     shot("10-training-laeuft")
+    # +15 stellt den Wecker neu und zeigt die Benachrichtigung mit der Ziege
+    plus15()
+    adb("shell", "cmd", "statusbar", "expand-notifications")
+    time.sleep(3)
+    shot("10c-benachrichtigung")
+    adb("shell", "cmd", "statusbar", "collapse")
+    time.sleep(1)
     # Dunkler Modus
     adb("shell", "cmd", "uimode", "night", "yes")
     time.sleep(2)
+    daten_schreiben(daten(now(), aktiv=True))
     oeffnen(0)
     shot("10n-training-dunkel")
     oeffnen(0)
@@ -355,6 +378,7 @@ def main():
     oeffnen(1, 3, "p1")
     if tippen("Bankdrücken (Langhantel)"):
         shot("17-plan-uebung-dialog")
+    app_symbol()
 
 
 main()
