@@ -3,7 +3,7 @@
 ## 1. App installieren
 
 1. Auf dem Handy diese Seite öffnen:
-   **https://github.com/marzi24/trainingswaechter/releases/latest**
+   **https://github.com/marzi24/LiftGoat/releases/latest**
 2. Auf die Datei `Trainingswaechter-<Version>.apk` tippen und herunterladen.
 3. Die heruntergeladene Datei öffnen und **Installieren** antippen.
    Beim ersten Mal fragt Android, ob der Browser Apps installieren darf → einmal erlauben
