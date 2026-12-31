@@ -660,7 +660,7 @@ final class Daten {
     /** Liest Pläne aus einer Plan-Datei oder einer kompletten Sicherung (ändert noch nichts). */
     static List<Plan> plaeneLesen(String json) throws JSONException {
         JSONObject o = new JSONObject(json);
-        if (!"trainingswaechter".equals(o.optString("app"))) throw new JSONException("keine Datei vom Trainingswächter");
+        if (!"trainingswaechter".equals(o.optString("app"))) throw new JSONException("keine Datei von LiftGoat");
         JSONArray pl = o.optJSONArray("plaene");
         List<Plan> l = new ArrayList<>();
         if (pl != null) for (int i = 0; i < pl.length(); i++) l.add(planAus(pl.getJSONObject(i)));

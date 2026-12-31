@@ -340,6 +340,18 @@ def main():
     shot("16-start-danach")
     oeffnen(3, 2, "bankdruecken")
     shot("16b-uebung-danach")
+    # Ziege „lange nicht trainiert“: alles aus den letzten 10 Tagen weglassen
+    alt = daten(jetzt)
+    alt["trainings"] = [t for t in alt["trainings"] if t["start"] < ms(jetzt - timedelta(days=10))]
+    daten_schreiben(alt)
+    oeffnen(0)
+    shot("16c-start-lange-nicht")
+    adb("shell", "cmd", "uimode", "night", "yes")
+    time.sleep(2)
+    oeffnen(0)
+    shot("16d-start-dunkel")
+    adb("shell", "cmd", "uimode", "night", "no")
+    time.sleep(2)
     oeffnen(1, 3, "p1")
     if tippen("Bankdrücken (Langhantel)"):
         shot("17-plan-uebung-dialog")

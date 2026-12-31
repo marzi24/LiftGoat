@@ -18,7 +18,7 @@ final class TabStart {
     static void bauen(MainActivity a, LinearLayout root) {
         Context c = a;
         Daten d = a.daten;
-        Ui.kopf(root, "Training", Fmt.datumLang(LocalDate.now()));
+        Ziege.kopf(a, root, "Training", Fmt.datumLang(LocalDate.now()));
 
         // ---- Hauptkarte: nächster Tag aus dem aktiven Plan
         Daten.Plan plan = d.aktiverPlan();

@@ -1,5 +1,19 @@
 # Was ist neu?
 
+## 2.0.0 – Dezember 2026
+
+**Aus Trainingswächter wird LiftGoat**
+- Neuer Name und neues App-Symbol, passend zu ClockOwl, PaperOtter und AssetDragon. Es ist dieselbe App: Alle Trainings, Pläne und Einstellungen bleiben erhalten.
+- Auch alte Sicherungen und Plan-Dateien vom Trainingswächter lassen sich weiter einspielen.
+- Mit „Themensymbole“ in Android wird das App-Symbol passend zu deinen Farben eingefärbt.
+
+**Die Ziege trainiert mit**
+- **Bereit:** Sie steht oben im Reiter „Training“. Antippen zeigt einen Spruch.
+- **Pause läuft:** Neben dem Pausen-Timer zeigt der Ring auf ihrer Hantelscheibe die Restzeit.
+- **Neuer Rekord:** Sie stemmt die Langhantel, in der Zusammenfassung und den Rest des Tages.
+- **Lange nicht trainiert:** Nach 7 Tagen ohne Training verschränkt sie die Arme.
+- Auch in den Benachrichtigungen zur Pause ist sie dabei.
+
 ## 1.5.0 – Dezember 2026
 
 **Schneller eintragen**

@@ -23,8 +23,8 @@
         <package android:name="com.google.android.apps.healthdata" />
     </queries>
 
-    <!-- Auf dem Startbildschirm steht der kurze Name „Training“,
-         in der App selbst der volle Name „Trainingswächter“. -->
+    <!-- Die App heißt LiftGoat. Der Paketname de.marcel.trainingswaechter bleibt der alte,
+         sonst wäre sie für Android eine neue App ohne deine Daten. -->
     <application
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"

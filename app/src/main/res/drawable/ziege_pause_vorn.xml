@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Maskottchen von LiftGoat: Pause läuft, der Huf vor der Hantelscheibe -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="112dp"
+    android:height="120dp"
+    android:viewportWidth="560"
+    android:viewportHeight="600">
+    <group android:translateX="142" android:translateY="450">
+        <group android:rotation="0">
+            <group android:scaleX="0.9" android:scaleY="0.9">
+                <path android:fillColor="#3B302B" android:pathData="M-25 -20C-14 -30 14 -30 25 -20L29 12C22 27 -22 27 -29 12Z" />
+                <path android:strokeColor="#6B5A50" android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M0 2V22" />
+            </group>
+        </group>
+    </group>
+</vector>

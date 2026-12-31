@@ -46,6 +46,8 @@ final class TrainingAnsicht {
     // Für die Anzeige, die jede Sekunde aufgefrischt wird
     private TextView laufzeit;
     private View pausenKarte;
+    /** Ziege am Pausen-Timer (null auf sehr schmalen Bildschirmen) */
+    private Ziege.PauseView pausenZiege;
     private TextView pausenZeit;
     private TextView pausenTitel;
     private LinearLayout pausenBalken;
@@ -215,6 +217,7 @@ final class TrainingAnsicht {
         LinearLayout.LayoutParams fl = (LinearLayout.LayoutParams) pausenFuellung.getLayoutParams();
         fl.weight = anteil;
         pausenFuellung.setLayoutParams(fl);
+        if (pausenZiege != null) pausenZiege.zeige(anteil, Fmt.uhr(sek));
         View leer = pausenBalken.getChildAt(1);
         LinearLayout.LayoutParams ll = (LinearLayout.LayoutParams) leer.getLayoutParams();
         ll.weight = 1 - anteil;
@@ -231,6 +234,9 @@ final class TrainingAnsicht {
         k.setPadding(Ui.dp(c, 16), p, p, p);
 
         LinearLayout z = Ui.zeile(c);
+        // Links Platz für die Ziege lassen (auf sehr schmalen Bildschirmen ohne Ziege)
+        boolean mitZiege = c.getResources().getConfiguration().screenWidthDp >= 380;
+        if (mitZiege) z.addView(new View(c), new LinearLayout.LayoutParams(Ui.dp(c, 72), 1));
         LinearLayout links = Ui.spalte(c);
         pausenTitel = Ui.text(c, "Pause", 12.5f, R.color.text_secondary, true);
         links.addView(pausenTitel);
@@ -282,8 +288,21 @@ final class TrainingAnsicht {
         k.addView(pausenBalken, blp);
 
         a.pauseLeiste.removeAllViews();
-        a.pauseLeiste.addView(k, new android.widget.FrameLayout.LayoutParams(
-                android.widget.FrameLayout.LayoutParams.MATCH_PARENT, android.widget.FrameLayout.LayoutParams.WRAP_CONTENT));
+        android.widget.FrameLayout.LayoutParams klp = new android.widget.FrameLayout.LayoutParams(
+                android.widget.FrameLayout.LayoutParams.MATCH_PARENT, android.widget.FrameLayout.LayoutParams.WRAP_CONTENT);
+        if (mitZiege) klp.topMargin = Ui.dp(c, 26);
+        a.pauseLeiste.addView(k, klp);
+        pausenZiege = null;
+        if (mitZiege) {
+            // Die Ziege steht auf dem Balken und schaut oben etwas über die Leiste hinaus
+            pausenZiege = new Ziege.PauseView(c);
+            pausenZiege.setElevation(Ui.dp(c, 9));
+            android.widget.FrameLayout.LayoutParams zlp = new android.widget.FrameLayout.LayoutParams(
+                    Ui.dp(c, 78), Ui.dp(c, 84), Gravity.START | Gravity.BOTTOM);
+            zlp.leftMargin = Ui.dp(c, 8);
+            zlp.bottomMargin = Ui.dp(c, 20);
+            a.pauseLeiste.addView(pausenZiege, zlp);
+        }
         a.pauseLeiste.setVisibility(View.GONE);
         pauseSichtbar = false;
         pausenKarte = a.pauseLeiste;
@@ -1179,8 +1198,8 @@ final class TrainingAnsicht {
             for (String r : rekorde) b.append("• ").append(r).append('\n');
         }
         new AlertDialog.Builder(a)
-                .setTitle("Stark! Training gespeichert 💪")
-                .setMessage(b.toString().trim())
+                .setTitle(rekorde.isEmpty() ? "Stark! Training gespeichert 💪" : "Neuer Rekord. Du bist der GOAT!")
+                .setView(Ziege.zusammenfassung(a, b.toString().trim(), !rekorde.isEmpty()))
                 .setPositiveButton("Fertig", null)
                 .setNeutralButton("Ansehen", (dlg, w) -> a.oeffne(MainActivity.SEITE_TRAINING, t.id))
                 .show();

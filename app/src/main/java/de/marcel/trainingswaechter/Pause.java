@@ -118,7 +118,7 @@ final class Pause {
         if (nm == null || t == null) return;
         boolean pause = t.pauseEnde > System.currentTimeMillis();
         Notification.Builder b = new Notification.Builder(c, KANAL_LAEUFT)
-                .setSmallIcon(R.drawable.ic_stat_hantel)
+                .setSmallIcon(R.drawable.ic_stat_ziege)
                 .setContentIntent(oeffnen(c))
                 .setOngoing(true)
                 .setOnlyAlertOnce(true)
@@ -127,7 +127,8 @@ final class Pause {
                 .setCategory(Notification.CATEGORY_STOPWATCH)
                 .setColor(c.getColor(R.color.primary));
         if (pause) {
-            b.setContentTitle("Pause")
+            b.setLargeIcon(Ziege.pauseBitmap(c))
+                    .setContentTitle("Pause")
                     .setContentText(t.name.isEmpty() ? "Training läuft" : t.name)
                     .setWhen(t.pauseEnde)
                     .setChronometerCountDown(true);
@@ -160,7 +161,8 @@ final class Pause {
         NotificationManager nm = c.getSystemService(NotificationManager.class);
         if (nm == null) return;
         Notification.Builder b = new Notification.Builder(c, KANAL_ENDE)
-                .setSmallIcon(R.drawable.ic_stat_hantel)
+                .setSmallIcon(R.drawable.ic_stat_ziege)
+                .setLargeIcon(Ziege.bitmap(c, Ziege.Stimmung.BEREIT))
                 .setContentTitle("Pause vorbei – weiter geht's!")
                 .setContentText(naechstes == null || naechstes.isEmpty() ? "Zeit für den nächsten Satz" : "Als Nächstes: " + naechstes)
                 .setContentIntent(oeffnen(c))

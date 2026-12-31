@@ -466,7 +466,7 @@ public class MainActivity extends Activity {
         new AlertDialog.Builder(this)
                 .setTitle("Kein Zugriff erteilt")
                 .setMessage("Die App braucht mindestens das Recht, Trainings zu lesen.\n\n"
-                        + "Erlaube es in Health Connect von Hand: dort „Trainingswächter“ antippen und "
+                        + "Erlaube es in Health Connect von Hand: dort „LiftGoat“ antippen und "
                         + "„Alle zulassen“ (bzw. Training, Herzfrequenz, Kalorien, Strecke) einschalten. "
                         + "Danach hier nochmal „Mit Health Connect verbinden“ tippen.")
                 .setPositiveButton("Health Connect öffnen", (d, w) -> Gesundheit.rechteSeiteOeffnen(this))
@@ -520,7 +520,7 @@ public class MainActivity extends Activity {
         new AlertDialog.Builder(this)
                 .setTitle("Verbindung getrennt")
                 .setMessage("Die App holt keine Daten mehr von der Uhr. Bereits übernommene Trainings bleiben erhalten.\n\n"
-                        + "Um den Zugriff ganz zu entziehen, öffne Health Connect und entferne dort den Trainingswächter.")
+                        + "Um den Zugriff ganz zu entziehen, öffne Health Connect und entferne dort LiftGoat.")
                 .setPositiveButton("Health Connect öffnen", (d, w) -> Gesundheit.einstellungenOeffnen(this))
                 .setNegativeButton("Fertig", null)
                 .show();
@@ -583,7 +583,7 @@ public class MainActivity extends Activity {
         Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT);
         i.addCategory(Intent.CATEGORY_OPENABLE);
         i.setType("application/json");
-        i.putExtra(Intent.EXTRA_TITLE, "trainingswaechter-sicherung-" + LocalDate.now() + ".json");
+        i.putExtra(Intent.EXTRA_TITLE, "liftgoat-sicherung-" + LocalDate.now() + ".json");
         try {
             startActivityForResult(i, REQ_EXPORT);
         } catch (Exception e) {
@@ -764,7 +764,7 @@ public class MainActivity extends Activity {
                 json = dateiLesen(uri);
                 anzahl = Daten.pruefen(json);
             } catch (Exception e) {
-                toast("Das ist keine Sicherung vom Trainingswächter.");
+                toast("Das ist keine Sicherung von LiftGoat.");
                 return;
             }
             new AlertDialog.Builder(this)

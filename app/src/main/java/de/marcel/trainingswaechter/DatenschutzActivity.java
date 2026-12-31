@@ -6,7 +6,7 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 
 /**
- * Erklärt, welche Gesundheitsdaten der Trainingswächter liest.
+ * Erklärt, welche Gesundheitsdaten LiftGoat liest.
  * Health Connect verlangt so eine Seite, bevor es den Zugriff erlaubt.
  */
 public class DatenschutzActivity extends Activity {

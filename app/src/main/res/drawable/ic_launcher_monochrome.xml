@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Einfarbiges App-Symbol (für Android „Themensymbole“) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group android:translateX="14.8" android:translateY="27.3">
+        <group android:scaleX="0.14" android:scaleY="0.14">
+            <path android:fillColor="#FFFFFF" android:pathData="M226 128C206 100 196 66 170 40C150 20 122 14 98 26C90 30 92 40 102 41C128 42 144 60 152 86C160 114 172 132 192 146C200 138 212 132 226 128Z" />
+            <path android:fillColor="#FFFFFF" android:pathData="M190 168C164 150 134 152 106 178C134 200 164 204 192 196Z" />
+            <group android:translateX="560" android:translateY="0">
+                <group android:scaleX="-1" android:scaleY="1">
+                    <path android:fillColor="#FFFFFF" android:pathData="M226 128C206 100 196 66 170 40C150 20 122 14 98 26C90 30 92 40 102 41C128 42 144 60 152 86C160 114 172 132 192 146C200 138 212 132 226 128Z" />
+                    <path android:fillColor="#FFFFFF" android:pathData="M190 168C164 150 134 152 106 178C134 200 164 204 192 196Z" />
+                </group>
+            </group>
+            <path android:fillColor="#FFFFFF" android:pathData="M240 108C232 90 244 72 262 64C262 76 268 82 276 84C280 70 292 60 308 58C304 70 308 78 318 84C326 96 324 106 318 112C294 104 264 104 240 108Z" />
+            <path android:fillColor="#FFFFFF" android:pathData="M206 150C214 126 250 118 280 118C310 118 346 126 354 150C330 138 230 138 206 150Z" />
+            <path android:fillType="evenOdd" android:fillColor="#FFFFFF" android:pathData="M202 166C232 150 328 150 358 166C360 200 344 226 332 252C324 276 308 298 280 298C252 298 236 276 228 252C216 226 200 200 202 166ZM210 184L256 196C254 212 244 218 234 216C220 214 211 202 210 184ZM350 184L304 196C306 212 316 218 326 216C340 214 349 202 350 184ZM280 266L260 246C264 238 296 238 300 246Z" />
+            <path android:fillColor="#FFFFFF" android:pathData="M250 304C268 312 292 312 310 304C308 332 298 340 284 372C268 348 250 330 250 304Z" />
+        </group>
+    </group>
+</vector>

@@ -1,14 +1,17 @@
-# Anleitung: Trainingswächter
+# Anleitung: LiftGoat
+
+Bis Version 1.5.0 hieß die App „Trainingswächter“. Es ist dieselbe App: Das Update geht einfach drüber,
+alle Daten bleiben erhalten.
 
 ## 1. App installieren
 
 1. Auf dem Handy diese Seite öffnen:
    **https://github.com/marzi24/LiftGoat/releases/latest**
-2. Auf die Datei `Trainingswaechter-<Version>.apk` tippen und herunterladen.
+2. Auf die Datei `LiftGoat-<Version>.apk` tippen und herunterladen.
 3. Die heruntergeladene Datei öffnen und **Installieren** antippen.
    Beim ersten Mal fragt Android, ob der Browser Apps installieren darf → einmal erlauben
-   (wie beim Zeit- und Vermögenswächter).
-4. Auf dem Startbildschirm heißt die App kurz **„Training“**.
+   (wie bei deinen anderen Apps).
+4. Auf dem Startbildschirm heißt die App **„LiftGoat“** (Symbol: Ziege auf orangem Grund).
 
 **Updates:** Neue Version genauso herunterladen und **über die alte drüber installieren**.
 Deine Daten bleiben dabei erhalten. Nicht vorher deinstallieren!
@@ -21,6 +24,20 @@ Deine Daten bleiben dabei erhalten. Nicht vorher deinstallieren!
 2. Reiter **„Training“** → **„Training starten“**. Die App nimmt automatisch den nächsten Tag
    aus deinem aktiven Plan. Darunter kannst du auch einen anderen Tag oder ein freies Training wählen.
 3. Optional: Reiter **„Mehr“** → **„Mit Health Connect verbinden“** (siehe Abschnitt 6).
+
+### Die Ziege (seit Version 2.0.0)
+
+Oben im Reiter **„Training“** steht dein Maskottchen. **Antippen** zeigt dir einen Spruch zur Lage.
+
+| Stimmung | Wann |
+|---|---|
+| **Bereit** mit Kurzhantel | Normalzustand |
+| **Pause läuft** mit Handtuch und Flasche | Neben dem Pausen-Timer. Der Ring auf ihrer Hantelscheibe zeigt, wie viel Pause noch übrig ist |
+| **Neuer Rekord** mit Langhantel und Medaille | Den Rest des Tages nach einer neuen Bestleistung und in der Zusammenfassung nach dem Training |
+| **Lange nicht trainiert** mit verschränkten Armen und Spinnennetz | Dein letztes Training (auch Läufe von der Uhr) ist mindestens 7 Tage her |
+
+Auch in den Benachrichtigungen zur Pause ist sie zu sehen. Auf sehr schmalen Bildschirmen fehlt sie neben
+dem Pausen-Timer. Die 7 Tage stehen in `Ziege.java` und lassen sich dort leicht ändern.
 
 ## 3. Im Training
 
@@ -134,7 +151,7 @@ Unter **„Mehr“ → „Frühere Trainings importieren“** holst du deine alt
 
 1. In **Hevy**: Profil → Einstellungen → *Daten exportieren & importieren* → *Trainings exportieren*.
    Die CSV-Datei z. B. in Downloads oder Google Drive speichern. (Strong: Einstellungen → *Export*.)
-2. Im Trainingswächter **„CSV-Datei auswählen“** und die Datei antippen.
+2. In LiftGoat **„CSV-Datei auswählen“** und die Datei antippen.
 3. Bekannte Übungen (Bankdrücken, Pull Up, Lat Pulldown …) ordnet die App selbst zu. Übungen, die sie
    nicht kennt, zeigt sie in einer Liste: antippen und einer Übung zuordnen – oder als eigene Übung anlegen
    lassen. Die Zuordnung merkt sich die App für den nächsten Import.
@@ -156,13 +173,13 @@ Mach das ab und zu – spätestens vor einem Handywechsel.
 ## 6. Galaxy Watch (Health Connect)
 
 Die Uhr schickt ihre Daten an **Samsung Health**, Samsung Health gibt sie an **Health Connect**
-weiter, und der Trainingswächter liest sie dort – **nur lesen, nie schreiben**.
+weiter, und LiftGoat liest sie dort – **nur lesen, nie schreiben**.
 
 **Einrichten (einmalig):**
 
 1. In **Samsung Health** → Einstellungen → **Health Connect** → Synchronisierung einschalten
    (Training, Herzfrequenz, Kalorien, Strecke erlauben).
-2. Im Trainingswächter: **„Mehr“ → „Mit Health Connect verbinden“** → alle Leserechte erlauben.
+2. In LiftGoat: **„Mehr“ → „Mit Health Connect verbinden“** → alle Leserechte erlauben.
 
 **Was dann passiert:**
 
@@ -176,7 +193,7 @@ weiter, und der Trainingswächter liest sie dort – **nur lesen, nie schreiben*
 - Ein Uhr-Training, das du im Verlauf löschst, wird nicht wieder übernommen.
 
 **Kein Puls da?** Die Uhr synchronisiert manchmal mit Verzögerung. Samsung Health öffnen,
-kurz warten, dann im Trainingswächter „Jetzt abgleichen“.
+kurz warten, dann in LiftGoat „Jetzt abgleichen“.
 
 ## 7. Einstellungen
 
@@ -208,6 +225,7 @@ Baust du auf einem anderen Zweig als `main`, entsteht nur ein Testbau ohne Unter
 | `Vorlagen.java` | Die Plan-Vorlagen |
 | `Statistik.java` | Volumen, 1RM, Rekorde, Verläufe |
 | `Pause.java`, `PauseReceiver.java` | Pausen-Timer, Wecker, Benachrichtigungen |
+| `Ziege.java` | Das Maskottchen: welche Stimmung wann, zeichnet die Hantelscheibe mit der Restzeit |
 | `Gesundheit.kt` | Kleine Kotlin-Brücke zu Health Connect |
 | `UhrAbgleich.java` | Übernimmt Uhr-Aktivitäten, Puls und Kalorien |
 | `LinienView`, `BalkenView` | Diagramme |
